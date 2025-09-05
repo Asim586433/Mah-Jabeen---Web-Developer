@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mah Jabeen - Web Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        a:hover {
+            color: var(--accent-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: white;
+            font-weight: 400;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* About Section */
+        #about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .skills-container {
+            margin-top: 30px;
+        }
+        
+        .skill {
+            margin-bottom: 25px;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-level {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+        
+        /* Portfolio Section */
+        #portfolio {
+            background-color: var(--light-color);
+        }
+        
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .project:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-content {
+            padding: 20px;
+        }
+        
+        .project h3 {
+            margin-bottom: 10px;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .project-tag {
+            padding: 4px 10px;
+            background-color: #f1f3f5;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        footer a {
+            color: var(--light-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            header h2 {
+                font-size: 1.4rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Mah Jabeen</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header / Home Section -->
+    <header id="home">
+        <div class="container">
+            <h1>Mah Jabeen</h1>
+            <h2>Web Developer & Front-End Specialist</h2>
+            <p>Creating innovative web solutions with expertise in HTML, CSS, JavaScript, and modern frameworks. Specializing in responsive design, AI applications, and e-commerce development.</p>
+            <a href="#portfolio" class="btn">View My Portfolio</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm Mah Jabeen, a passionate web developer with expertise in creating clean, functional, and responsive websites. I specialize in front-end development, responsive layouts, and modern web applications.</p>
+                    <p>My approach combines technical expertise with creative design to deliver websites that not only look great but also perform exceptionally across all devices.</p>
+                    
+                    <div class="skills-container">
+                        <h3>My Skills:</h3>
+                        
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>HTML</span>
+                                <span>Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>CSS</span>
+                                <span>Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Front-End Web Design</span>
+                                <span>Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Landing Page Design</span>
+                                <span>Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 94%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Responsive Web Design</span>
+                                <span>Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 93%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Website Prototyping</span>
+                                <span>Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 91%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="project-img">
+                        <i class="fas fa-user fa-5x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">My Portfolio</h2>
+            
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+                <button class="filter-btn" data-filter="realestate">Real Estate</button>
+                <button class="filter-btn" data-filter="medical">Medical</button>
+                <button class="filter-btn" data-filter="applications">Applications</button>
+            </div>
+            
+            <div class="projects">
+                <!-- E-Commerce Projects -->
+                <div class="project" data-category="ecommerce">
+                    <div class="project-img">FreshMart - Premium Groceries Delivery</div>
+                    <div class="project-content">
+                        <h3>FreshMart</h3>
+                        <p>Premium groceries delivery service with intuitive UI and seamless shopping experience.</p>
+                        <a href="https://freshmart-premium-groceries-delivery.webb-app.com" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">E-Commerce</span>
+                            <span class="project-tag">Grocery</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project" data-category="ecommerce">
+                    <div class="project-img">Bazaar Mate Multi-Vendor Ecommerce</div>
+                    <div class="project-content">
+                        <h3>Bazaar Mate</h3>
+                        <p>Multi-vendor ecommerce platform with vendor management and product listing features.</p>
+                        <a href="https://bazaar-mate-multi-vendor-ecommerce.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">E-Commerce</span>
+                            <span class="project-tag">Multi-Vendor</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Real Estate Projects -->
+                <div class="project" data-category="realestate">
+                    <div class="project-img">Luxury Estates Virtual Reality</div>
+                    <div class="project-content">
+                        <h3>Luxury Estates VR</h3>
+                        <p>Virtual reality property tours for luxury real estate listings.</p>
+                        <a href="https://luxury-estates-virtual-reality-proper.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">Real Estate</span>
+                            <span class="project-tag">VR</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project" data-category="realestate">
+                    <div class="project-img">EjarPlus Saudi Real Estate</div>
+                    <div class="project-content">
+                        <h3>EjarPlus</h3>
+                        <p>Real estate management platform for the Saudi market.</p>
+                        <a href="https://ejarplus-saudi-real-estate-manageme.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">Real Estate</span>
+                            <span class="project-tag">Management</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medical Projects -->
+                <div class="project" data-category="medical">
+                    <div class="project-img">Saudi Healthcare Claims Hub</div>
+                    <div class="project-content">
+                        <h3>Healthcare Claims</h3>
+                        <p>Healthcare claims processing system for Saudi healthcare providers.</p>
+                        <a href="https://saudi-healthcare-claims-hub.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">Medical</span>
+                            <span class="project-tag">Healthcare</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project" data-category="medical">
+                    <div class="project-img">GLP-1 Telehealth Platform</div>
+                    <div class="project-content">
+                        <h3>GLP-1 Telehealth</h3>
+                        <p>Telehealth platform specializing in GLP-1 treatments and consultations.</p>
+                        <a href="https://glp-1-telehealth-platform.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">Medical</span>
+                            <span class="project-tag">Telehealth</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Applications -->
+                <div class="project" data-category="applications">
+                    <div class="project-img">GreenRoom Musician App</div>
+                    <div class="project-content">
+                        <h3>GreenRoom</h3>
+                        <p>Productivity application for musicians to manage their projects and collaborations.</p>
+                        <a href="https://greenroom-musician-productivity-app.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">Application</span>
+                            <span class="project-tag">Music</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project" data-category="applications">
+                    <div class="project-img">Heartly Relationship Wellness App</div>
+                    <div class="project-content">
+                        <h3>Heartly</h3>
+                        <p>Wellness application focused on improving relationship health.</p>
+                        <a href="https://heartly-relationship-wellness-app.netlify.app" target="_blank" class="btn">View Project</a>
+                        <div class="project-tags">
+                            <span class="project-tag">Application</span>
+                            <span class="project-tag">Wellness</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" class="btn">Request Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Feel free to reach out for collaboration or just to say hello. I'm currently available for freelance projects.</p>
+                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:mahjabeen586@gmail.com">mahjabeen586@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> Phone: <a href="tel:+923112022092">+92 311 2022092</a></p>
+                    
+                    <h4 style="margin-top: 30px;">Services I Offer:</h4>
+                    <ul style="margin-left: 20px; margin-bottom: 20px;">
+                        <li>Website Development</li>
+                        <li>A.I Applications</li>
+                        <li>File Conversion Systems</li>
+                        <li>Website Maintenance</li>
+                        <li>Development for Streamers</li>
+                        <li>Website Prototyping</li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/mah.jabeen.300918" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service" name="service" class="form-group input" style="padding: 15px; width: 100%; border: 1px solid #ddd; border-radius: 8px;">
+                                <option value="">Select a service</option>
+                                <option value="website-development">Website Development</option>
+                                <option value="ai-applications">A.I Applications</option>
+                                <option value="file-conversion">File Conversion</option>
+                                <option value="website-maintenance">Website Maintenance</option>
+                                <option value="streamer-development">Development for Streamers</option>
+                                <option value="prototyping">Website Prototyping</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Mah Jabeen. All Rights Reserved.</p>
+            <p>Designed and developed with ❤️ by Mah Jabeen</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && message) {
+                alert('Thanks for your message! I\'ll get back to you soon.');
+                this.reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
